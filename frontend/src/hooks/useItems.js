@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
 
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://paginated-api-backend.onrender.com';
+
 /**
  * Custom React Hook mapping parameterized API interactions targeting products
  * Features debouncing, abort controllers, and automated sorting compilation matrices
@@ -61,7 +63,7 @@ export function useItems({ page = 1, limit = 10, search = '', category = '', sor
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.get(`/api/items?${queryParams}`, { signal });
+      const response = await axios.get(`${BASE_URL}/api/items?${queryParams}`, { signal });
       const { data, pagination: resPagination } = response.data;
       
       setItems(data);

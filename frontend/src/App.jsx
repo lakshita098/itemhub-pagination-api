@@ -10,6 +10,8 @@ import CartDrawer from './components/CartDrawer';
 import WishlistDrawer from './components/WishlistDrawer';
 import { useCart } from './context/CartContext';
 
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://paginated-api-backend.onrender.com';
+
 export default function App() {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
@@ -25,7 +27,7 @@ export default function App() {
   const { cartCount, wishlist } = useCart();
 
   useEffect(() => {
-    fetch('/api/categories').then(r => r.json()).then(d => {
+    fetch(`${BASE_URL}/api/categories`).then(r => r.json()).then(d => {
       if (Array.isArray(d)) setCategories(d);
     }).catch(() => {});
   }, []);
